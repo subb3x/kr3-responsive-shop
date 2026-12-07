@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /cart.html
+Disallow: /backend/
+
+Sitemap: https://subb3x.github.io/kr3-responsive-shop/sitemap.xml

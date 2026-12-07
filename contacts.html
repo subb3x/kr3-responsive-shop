@@ -4,14 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Контакты — TableWorld</title>
-  <meta name="description" content="TableWorld — магазин настольных игр в Коммунарке.">
+  <meta name="description" content="Контакты магазина настольных игр TableWorld: Москва, Коммунарка, ул. Александры Монаховой, 85к1, метро «Потапово». Телефон +7 (913) 790-03-19, работаем с 09:00 до 21:00.">
+  <meta name="keywords" content="контакты TableWorld, магазин настольных игр Коммунарка, Потапово, адрес, телефон">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://subb3x.github.io/kr3-responsive-shop/contacts.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TableWorld">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Контакты — TableWorld">
+  <meta property="og:description" content="Контакты магазина настольных игр TableWorld: Москва, Коммунарка, ул. Александры Монаховой, 85к1, метро «Потапово». Телефон +7 (913) 790-03-19, работаем с 09:00 до 21:00.">
+  <meta property="og:url" content="https://subb3x.github.io/kr3-responsive-shop/contacts.html">
+  <meta property="og:image" content="https://subb3x.github.io/kr3-responsive-shop/images/hero.webp">
+  <meta property="og:image:alt" content="Настольная хоррор-игра на деревянном столе: чёрно-белые карты с гравюрными рисунками — человек, прижатый к каменной стене с надписью Miller, карты предметов с лампочкой и ножом, — рядом колода с тёмной рубашкой, белый и два чёрных кубика с символами, простой карандаш и книга правил с луной на обложке">
   <script src="js/theme.js?v=profile-ui"></script>
   <link rel="stylesheet" href="css/style.css?v=profile-ui">
   <link rel="stylesheet" href="css/responsive.css?v=profile-ui">
   <script src="js/products.js" defer></script>
+  <script src="js/api.js" defer></script>
   <script src="js/main.js?v=chat-greeting" defer></script>
+  <script src="js/cart.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">8</span>TableWorld</a>
@@ -27,11 +41,12 @@
           <svg class="theme-icon theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
         </button>
         <a class="favorites-link" href="catalog.html?favorites=1" aria-label="Избранное"><img class="favorites-icon" src="images/heart-outline.svg" width="22" height="22" alt=""><span data-favorite-count>0</span></a>
+        <a class="favorites-link cart-link" href="cart.html" aria-label="Корзина"><svg class="cart-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span data-cart-count>0</span></a>
         <a class="account-link" href="account.html" aria-label="Личный кабинет" title="Личный кабинет"><svg class="account-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg></a>
       </div>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="wrap section" id="contacts">
       <div class="section-heading"><div><p class="eyebrow">Как добраться</p><h1>Контакты</h1></div></div>
       <div class="split contact-overview">
@@ -44,13 +59,13 @@
             <dt>Часы работы</dt><dd>09:00–21:00</dd>
             <dt>E-mail</dt><dd><a href="mailto:subb3x@gmail.com">subb3x@gmail.com</a></dd>
           </dl>
-          <div class="social-links" aria-label="Социальные сети">
+          <div class="social-links" role="group" aria-label="Социальные сети">
             <a class="social-link" href="https://t.me/suptrix">Telegram</a>
             <a class="social-link" href="https://vk.ru/id365700185">VK</a>
           </div>
           <a class="button" href="https://yandex.ru/maps/?rtext=~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D0%BE%D1%81%D1%91%D0%BB%D0%BE%D0%BA%20%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B0%D1%80%D0%BA%D0%B0%2C%20%D1%83%D0%BB.%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%8B%20%D0%9C%D0%BE%D0%BD%D0%B0%D1%85%D0%BE%D0%B2%D0%BE%D0%B9%2C%2085%D0%BA1&amp;rtt=pd">Построить маршрут</a>
         </div>
-        <img class="feature-photo" src="images/visit.webp" alt="Игральные кости и блокноты на столе" width="960" height="623">
+        <img class="feature-photo" src="images/visit.webp" alt="Крупный план партии в настольную игру: на деревянном столе лежит большая чёрно-белая карта с рисунком человека у каменной стены с надписью Miller, рядом простой карандаш, две карты предметов, белый игральный кубик с символами и колода карт с чёрной рубашкой" width="960" height="623">
       </div>
     </section>
     <section class="band contact-map">
@@ -77,10 +92,10 @@
         <div>
           <h2>Мы на связи</h2>
           <ul class="footer-contacts">
-            <li><span class="footer-icon" aria-hidden="true">⌖</span><a href="contacts.html#contacts">Москва, Коммунарка, ул. Александры Монаховой, 85к1</a></li>
-            <li><span class="footer-icon" aria-hidden="true">☎</span><a href="tel:+79137900319">+7 (913) 790-03-19</a></li>
-            <li><span class="footer-icon" aria-hidden="true">◷</span><span>09:00–21:00</span></li>
-            <li><span class="footer-icon" aria-hidden="true">✉</span><a href="mailto:subb3x@gmail.com">subb3x@gmail.com</a></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><a href="contacts.html#contacts">Москва, Коммунарка, ул. Александры Монаховой, 85к1</a></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></span><a href="tel:+79137900319">+7 (913) 790-03-19</a></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>09:00–21:00</span></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><a href="mailto:subb3x@gmail.com">subb3x@gmail.com</a></li>
           </ul>
           <div class="social-links">
             <a class="social-link" href="https://t.me/suptrix">Telegram</a>

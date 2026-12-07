@@ -36,6 +36,19 @@ p + p { margin-top: .85rem; }
 .eyebrow { margin-bottom: .7rem; color: var(--green); letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; font-weight: 800; }
 .lead { font-size: clamp(1.08rem, 2vw, 1.25rem); color: var(--muted); }
 .muted { color: var(--muted); }
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 8px 12px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.skip-link:focus,
+.skip-link:focus-visible { top: 16px; color: #ffffff; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
 
@@ -121,6 +134,7 @@ input:not([type="checkbox"]), select, textarea {
 }
 fieldset { min-width: 0; margin: .15rem 0; padding: .55rem; border: 1px solid #bac3b8; border-radius: 7px; }
 .filter-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.filter-prices .form-field { gap: .15rem; }
 .filter-prices label { font-size: .875rem; }
 .catalog-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; margin-bottom: .9rem; }
 .catalog-tabs { display: flex; gap: .3rem; }
@@ -168,8 +182,10 @@ fieldset { min-width: 0; margin: .15rem 0; padding: .55rem; border: 1px solid #b
 .order-page { max-width: 860px; }
 .order-page .lead { margin: .9rem 0 1rem; }
 .order-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
-.order-form label { display: grid; min-width: 0; gap: .3rem; }
-.order-form .checkbox { display: flex; align-items: baseline; font-weight: 500; }
+.form-field { display: grid; min-width: 0; gap: .3rem; }
+.order-form .checkbox { display: flex; align-items: baseline; gap: .4rem; }
+.order-form .checkbox label { font-weight: 500; }
+.form-note { color: var(--muted); font-size: .875rem; }
 .order-form textarea { resize: vertical; }
 .form-status { margin: 0; }
 .order-dialog { width: min(640px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 1.25rem; border: none; border-radius: var(--radius); background: var(--paper); }
@@ -220,19 +236,19 @@ fieldset { min-width: 0; margin: .15rem 0; padding: .55rem; border: 1px solid #b
 
 .site-footer { border-top: 3px solid var(--accent); }
 .footer-contacts { display: grid; gap: .45rem; padding: 0; margin: .65rem 0 .8rem; list-style: none; }
-.footer-contacts li { display: flex; align-items: center; gap: .65rem; }
+.footer-contacts li { display: flex; align-items: flex-start; gap: .7rem; }
+.footer-contacts li > :last-child { padding-top: .25rem; }
 .footer-contacts li a { margin: 0; }
 .footer-icon {
   display: grid;
   place-items: center;
-  flex: 0 0 29px;
-  height: 29px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: var(--dark);
-  font-size: 1.25rem;
-  line-height: 1;
+  flex: 0 0 32px;
+  height: 32px;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  color: var(--accent);
 }
+.footer-icon svg { display: block; }
 .social-link { padding: .35rem .8rem; border: 1px solid #ffffff55; border-radius: 8px; text-decoration: none; }
 .social-link:hover { background: #ffffff20; }
 .pagination { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
@@ -300,8 +316,9 @@ fieldset { min-width: 0; margin: .15rem 0; padding: .55rem; border: 1px solid #b
 .account-panel h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.03em; }
 .account-panel > h2 { margin-bottom: 1rem; }
 .account-panel .section-heading { align-items: center; margin-bottom: 1rem; }
-.account-form, .account-fields, .account-form label { display: grid; gap: .75rem; }
-.account-form label { gap: .35rem; font-weight: 650; }
+.account-form, .account-fields { display: grid; gap: .75rem; }
+.account-form .form-field { gap: .35rem; }
+.account-form label { font-weight: 650; }
 .account-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .35rem; }
 .account-form p:empty { display: none; }
 .account-count {
@@ -428,3 +445,15 @@ fieldset { min-width: 0; margin: .15rem 0; padding: .55rem; border: 1px solid #b
 }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: theme-reveal 460ms ease-out both; }
+
+/* Корзина (практика 15) */
+.cart-icon { display: block; flex: none; }
+.product-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cart-page h1 { margin-bottom: 1rem; }
+.cart-table { min-width: 34rem; }
+.cart-table input { width: 5.5rem; }
+.cart-table .button { min-height: 40px; padding: .4rem .75rem; }
+.cart-totals { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; max-width: 26rem; margin: 0 0 1.25rem; }
+.cart-totals dt { font-weight: 750; }
+.cart-totals dd { margin: 0; text-align: right; }
+.cart-totals dd:last-child { font-size: 1.3rem; font-weight: 800; }

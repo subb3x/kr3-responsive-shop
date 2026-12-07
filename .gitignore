@@ -15,3 +15,6 @@ Thumbs.db
 # Переменные окружения
 .env
 .env.*
+# База SQLite backend (создаётся автоматически при запуске)
+backend/shop.db
+backend/shop.db-*

@@ -51,7 +51,7 @@ function card(product) {
   const link = `product.html?id=${product.id}`;
   return `<article class="product-card">
     <div class="card-media">
-      <a href="${link}" aria-label="${product.name}"><img src="images/games/${product.id}.webp" alt="" width="480" height="480" loading="lazy"></a>
+      <a href="${link}"><img src="images/games/${product.id}.webp" alt="${product.alt}" width="480" height="480" loading="lazy"></a>
       ${favoriteButton(product)}
     </div>
     <div class="card-body">
@@ -168,10 +168,11 @@ if (featured) {
 
 if (productView && product) {
   document.title = `${product.name} — TableWorld`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} — ${product.description} Цена ${money.format(product.price)}.`);
   document.querySelector('[data-product-crumb]').textContent = product.name;
   productView.innerHTML = `<article class="product-details">
     <div class="detail-media">
-      <img src="images/games/${product.id}.webp" alt="Коробка игры «${product.name}»" width="480" height="480">
+      <img src="images/games/${product.id}.webp" alt="${product.alt}" width="480" height="480">
       ${favoriteButton(product)}
     </div>
     <div>
@@ -182,6 +183,9 @@ if (productView && product) {
       <div class="table-wrapper" tabindex="0" role="region" aria-label="Характеристики игры">
         <table class="product-table">
           <caption>Характеристики</caption>
+          <thead>
+            <tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr>
+          </thead>
           <tbody>
             <tr><th scope="row">Игроков</th><td>${product.players}</td></tr>
             <tr><th scope="row">Длительность партии</th><td>${product.minutes} мин</td></tr>
@@ -189,7 +193,11 @@ if (productView && product) {
           </tbody>
         </table>
       </div>
-      <a class="button" data-order-link href="order.html?id=${product.id}">Оставить заявку</a>
+      <div class="product-actions">
+        <button class="button" type="button" data-add-to-cart="${product.id}">В корзину</button>
+        <a class="button outline" data-order-link href="order.html?id=${product.id}">Оставить заявку</a>
+      </div>
+      <p class="form-status" data-cart-status role="status"></p>
     </div>
   </article>`;
   productView.querySelector('[data-order-link]').addEventListener('click', event => {
@@ -279,46 +287,12 @@ topButton.addEventListener('click', () => window.scrollTo({ top: 0 }));
 updateTopButton();
 
 
-const accountForm = document.querySelector('[data-account-form]');
-if (accountForm) {
-  const profileKey = 'tableworld-profile';
-  const status = accountForm.querySelector('[data-account-status]');
-
-  try {
-    const profile = JSON.parse(localStorage.getItem(profileKey));
-    if (profile) {
-      accountForm.elements.name.value = profile.name || '';
-      accountForm.elements.email.value = profile.email || '';
-    }
-  } catch {
-    // Если профиль недоступен, форма остаётся пустой.
-  }
-
-  accountForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const fields = new FormData(accountForm);
-    const profile = {name: fields.get('name').trim(), email: fields.get('email').trim()};
-    if (!profile.name) {
-      status.textContent = 'Введите имя.';
-      accountForm.elements.name.focus();
-      return;
-    }
-
-    try {
-      localStorage.setItem(profileKey, JSON.stringify(profile));
-      status.textContent = 'Профиль сохранён.';
-    } catch {
-      status.textContent = 'Браузер не разрешил сохранить профиль.';
-    }
-  });
-}
-
 document.body.insertAdjacentHTML('beforeend', `
   <button class="chat-launch" type="button" aria-expanded="false" aria-controls="consultant-chat">Чат с консультантом</button>
   <section class="chat-widget" id="consultant-chat" aria-labelledby="chat-title" hidden>
     <div class="chat-heading">
       <h2 id="chat-title">Консультант TableWorld</h2>
-      <button class="chat-close" type="button" aria-label="Закрыть чат">×</button>
+      <button class="chat-close" type="button" aria-label="Закрыть чат"><span aria-hidden="true">×</span></button>
     </div>
     <div class="chat-log" role="log" aria-label="Сообщения" tabindex="0"></div>
     <form class="chat-form">

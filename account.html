@@ -4,14 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Личный кабинет — TableWorld</title>
-  <meta name="description" content="TableWorld — магазин настольных игр в Коммунарке.">
+  <meta name="description" content="Личный кабинет покупателя TableWorld: профиль и избранные настольные игры.">
+  <meta name="keywords" content="личный кабинет, избранное, TableWorld">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://subb3x.github.io/kr3-responsive-shop/account.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TableWorld">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Личный кабинет — TableWorld">
+  <meta property="og:description" content="Личный кабинет покупателя TableWorld: профиль и избранные настольные игры.">
+  <meta property="og:url" content="https://subb3x.github.io/kr3-responsive-shop/account.html">
+  <meta property="og:image" content="https://subb3x.github.io/kr3-responsive-shop/images/hero.webp">
+  <meta property="og:image:alt" content="Настольная хоррор-игра на деревянном столе: чёрно-белые карты с гравюрными рисунками — человек, прижатый к каменной стене с надписью Miller, карты предметов с лампочкой и ножом, — рядом колода с тёмной рубашкой, белый и два чёрных кубика с символами, простой карандаш и книга правил с луной на обложке">
   <script src="js/theme.js?v=profile-ui"></script>
   <link rel="stylesheet" href="css/style.css?v=profile-ui">
   <link rel="stylesheet" href="css/responsive.css?v=profile-ui">
   <script src="js/products.js" defer></script>
+  <script src="js/api.js" defer></script>
   <script src="js/main.js?v=chat-greeting" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/account.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">8</span>TableWorld</a>
@@ -27,24 +42,44 @@
           <svg class="theme-icon theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
         </button>
         <a class="favorites-link" href="catalog.html?favorites=1" aria-label="Избранное"><img class="favorites-icon" src="images/heart-outline.svg" width="22" height="22" alt=""><span data-favorite-count>0</span></a>
+        <a class="favorites-link cart-link" href="cart.html" aria-label="Корзина"><svg class="cart-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span data-cart-count>0</span></a>
         <a class="account-link" href="account.html" aria-label="Личный кабинет" title="Личный кабинет" aria-current="page"><svg class="account-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg></a>
       </div>
     </div>
   </header>
-  <main class="wrap section account-page">
+  <main id="main" class="wrap section account-page">
     <div class="account-heading">
       <div class="account-badge"><span class="brand-mark" aria-hidden="true">8</span></div>
       <div>
         <h1>Личный кабинет</h1>
-        <p>Профиль и избранное сохраняются в этом браузере.</p>
+        <p>Профиль и корзина хранятся на сервере TableWorld, избранное — в этом браузере.</p>
       </div>
     </div>
-    <section class="account-panel" aria-labelledby="profile-title">
-      <h2 id="profile-title">Профиль</h2>
+    <section class="account-panel" aria-labelledby="login-title" data-login-panel>
+      <h2 id="login-title">Вход в профиль</h2>
+      <p class="form-note">Нет аккаунта? Придумайте логин и пароль и нажмите «Зарегистрироваться».</p>
+      <form class="account-form" data-login-form novalidate>
+        <div class="account-fields">
+          <div class="form-field"><label for="login-name">Логин</label><input id="login-name" name="login" autocomplete="username" minlength="3" maxlength="40" required></div>
+          <div class="form-field"><label for="login-password">Пароль</label><input id="login-password" name="password" type="password" autocomplete="current-password" minlength="6" required></div>
+        </div>
+        <div class="account-form-actions">
+          <button class="button" type="submit" value="login">Войти</button>
+          <button class="button outline" type="submit" value="register">Зарегистрироваться</button>
+          <p data-login-status role="status"></p>
+        </div>
+      </form>
+    </section>
+    <section class="account-panel" aria-labelledby="profile-title" data-profile-panel hidden>
+      <div class="section-heading">
+        <h2 id="profile-title">Профиль</h2>
+        <button class="button outline" type="button" data-logout>Выйти</button>
+      </div>
+      <p class="form-note">Вы вошли как <strong data-profile-login></strong>.</p>
       <form class="account-form" data-account-form>
         <div class="account-fields">
-          <label>Имя<input name="name" autocomplete="given-name" maxlength="80" required></label>
-          <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+          <div class="form-field"><label for="profile-name">Имя</label><input id="profile-name" name="name" autocomplete="given-name" maxlength="80" required></div>
+          <div class="form-field"><label for="profile-email">E-mail</label><input id="profile-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
         </div>
         <div class="account-form-actions">
           <button class="button" type="submit">Сохранить профиль</button>
@@ -81,10 +116,10 @@
         <div>
           <h2>Мы на связи</h2>
           <ul class="footer-contacts">
-            <li><span class="footer-icon" aria-hidden="true">⌖</span><a href="contacts.html#contacts">Москва, Коммунарка, ул. Александры Монаховой, 85к1</a></li>
-            <li><span class="footer-icon" aria-hidden="true">☎</span><a href="tel:+79137900319">+7 (913) 790-03-19</a></li>
-            <li><span class="footer-icon" aria-hidden="true">◷</span><span>09:00–21:00</span></li>
-            <li><span class="footer-icon" aria-hidden="true">✉</span><a href="mailto:subb3x@gmail.com">subb3x@gmail.com</a></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><a href="contacts.html#contacts">Москва, Коммунарка, ул. Александры Монаховой, 85к1</a></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></span><a href="tel:+79137900319">+7 (913) 790-03-19</a></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>09:00–21:00</span></li>
+            <li><span class="footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><a href="mailto:subb3x@gmail.com">subb3x@gmail.com</a></li>
           </ul>
           <div class="social-links">
             <a class="social-link" href="https://t.me/suptrix">Telegram</a>

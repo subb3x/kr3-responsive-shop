@@ -2,6 +2,8 @@
   .header-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; }
   .header-row > .brand { gap: .35rem; font-size: 1.15rem; }
   .header-row > .brand .brand-mark { flex-basis: 30px; width: 30px; height: 30px; }
+  .header-actions { gap: .2rem; }
+  .header-actions .favorites-link { gap: .25rem; padding-inline: .4rem; }
 }
 
 @media (min-width: 500px) {
