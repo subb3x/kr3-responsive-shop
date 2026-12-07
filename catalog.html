@@ -23,6 +23,7 @@
   <script src="js/api.js" defer></script>
   <script src="js/main.js?v=chat-greeting" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/search.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -56,7 +57,10 @@
           <h2>Фильтры</h2>
           <form class="filters-form">
             <label for="game-search">Название</label>
-            <input id="game-search" name="search" type="search" placeholder="Например, Манчкин">
+            <div class="search-field">
+              <input id="game-search" name="search" type="search" placeholder="Например, Манчкин" autocomplete="off" aria-controls="search-suggestions">
+              <ul class="search-suggestions" id="search-suggestions" aria-label="Подсказки" hidden></ul>
+            </div>
             <label for="game-category">Категория</label>
             <select id="game-category" name="category">
               <option value="">Все категории</option>

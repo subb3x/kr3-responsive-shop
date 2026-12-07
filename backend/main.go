@@ -42,6 +42,7 @@ func main() {
 	http.HandleFunc("GET /api/favorites", getFavorites)
 	http.HandleFunc("PUT /api/favorites/{id}", addFavorite)
 	http.HandleFunc("DELETE /api/favorites/{id}", removeFavorite)
+	http.HandleFunc("GET /api/search", search)
 	http.HandleFunc("OPTIONS /api/", func(w http.ResponseWriter, r *http.Request) {})
 
 	site := http.FileServer(http.Dir(".."))
