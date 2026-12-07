@@ -34,7 +34,7 @@ kr3-responsive-shop/
 │   ├── account.js      — вход и профиль
 │   └── theme.js        — тёмная тема
 ├── backend/            — сервер на Go + SQLite
-│   ├── main.go         — HTTP-сервер: API (вход, профиль, корзина) и раздача сайта
+│   ├── main.go         — HTTP-сервер: API (вход, профиль, корзина, избранное) и раздача сайта
 │   ├── db.go           — SQLite: схема и загрузка товаров из js/products.js
 │   ├── calc.go         — расчёт корзины: суммы, скидка, форматирование цен
 │   ├── go.mod, go.sum  — зависимости
@@ -128,6 +128,9 @@ go run .
 | POST | `/api/cart` | добавить игру |
 | PUT | `/api/cart/{id}` | изменить количество |
 | DELETE | `/api/cart/{id}` | удалить игру |
+| GET | `/api/favorites` | список id избранных игр |
+| PUT | `/api/favorites/{id}` | добавить игру в избранное |
+| DELETE | `/api/favorites/{id}` | убрать игру из избранного |
 
 Пароли хранятся в виде хеша PBKDF2-SHA256 с солью.
 

@@ -33,6 +33,11 @@ CREATE TABLE IF NOT EXISTS cart_items (
 	product_id TEXT NOT NULL REFERENCES products(id),
 	quantity   INTEGER NOT NULL CHECK (quantity > 0),
 	PRIMARY KEY (user_id, product_id)
+);
+CREATE TABLE IF NOT EXISTS favorites (
+	user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+	product_id TEXT NOT NULL REFERENCES products(id),
+	PRIMARY KEY (user_id, product_id)
 );`
 
 func openDB(path string) (*sql.DB, error) {

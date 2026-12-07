@@ -12,19 +12,7 @@ const money = new Intl.NumberFormat('ru-RU', {
   currency: 'RUB',
   maximumFractionDigits: 0
 });
-const favoritesKey = 'tableworld-favorites';
-
-function readFavorites() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(favoritesKey) ?? '[]');
-    const ids = Array.isArray(saved) ? saved : saved?.ids;
-    return new Set(Array.isArray(ids) ? ids.filter(id => products.some(product => product.id === id)) : []);
-  } catch {
-    return null;
-  }
-}
-
-let favorites = readFavorites() ?? new Set();
+let favorites = new Set();
 
 function favoriteGames() {
   return products.filter(item => favorites.has(item.id));
@@ -240,17 +228,27 @@ if (order) {
   });
 }
 
-document.addEventListener('click', event => {
+async function loadFavorites() {
+  const ids = getToken() ? await api('/favorites').catch(() => []) : [];
+  favorites = new Set(ids);
+  refreshFavoriteViews();
+}
+
+document.addEventListener('click', async event => {
   const button = event.target.closest('[data-favorite]');
   if (!button) return;
+  if (!getToken()) {
+    location.href = 'account.html';
+    return;
+  }
   const id = button.dataset.favorite;
   const nextId = button.closest('.product-card')?.nextElementSibling?.querySelector('[data-favorite]')?.dataset.favorite;
-  if (favorites.has(id)) favorites.delete(id);
-  else favorites.add(id);
+  const method = favorites.has(id) ? 'DELETE' : 'PUT';
   try {
-    localStorage.setItem(favoritesKey, JSON.stringify([...favorites]));
-  } catch {
-    // Без доступа к хранилищу избранное доступно на текущей странице.
+    favorites = new Set(await api(`/favorites/${encodeURIComponent(id)}`, method));
+  } catch (error) {
+    alert(error.message);
+    return;
   }
   refreshFavoriteViews();
   const list = accountFavorites || (favoriteView ? catalog : null);
@@ -262,20 +260,11 @@ document.addEventListener('click', event => {
   focusTarget.focus();
 });
 
-function syncFavorites() {
-  favorites = readFavorites() ?? favorites;
-  refreshFavoriteViews();
-}
-
-window.addEventListener('storage', event => {
-  if (event.key === favoritesKey || event.key === null) syncFavorites();
-});
-
 window.addEventListener('pageshow', event => {
-  if (event.persisted) syncFavorites();
+  if (event.persisted) loadFavorites();
 });
 
-refreshFavoriteViews();
+loadFavorites();
 
 const topButton = document.querySelector('.to-top');
 function updateTopButton() {

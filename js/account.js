@@ -43,6 +43,7 @@ loginForm.addEventListener('submit', async event => {
     profileStatus.textContent = action === 'register' ? 'Аккаунт создан, вы вошли.' : 'Вы вошли в профиль.';
     profileForm.elements.name.focus();
     loadCart().catch(() => showCartCount(0));
+    loadFavorites();
   } catch (error) {
     loginStatus.textContent = error.message;
   }
@@ -77,6 +78,7 @@ document.querySelector('[data-logout]').addEventListener('click', async () => {
   profileStatus.textContent = '';
   showProfile(null);
   showCartCount(0);
+  loadFavorites();
   loginForm.elements.login.focus();
 });
 

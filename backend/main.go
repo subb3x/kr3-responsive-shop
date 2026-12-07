@@ -39,6 +39,9 @@ func main() {
 	http.HandleFunc("POST /api/cart", addToCart)
 	http.HandleFunc("PUT /api/cart/{id}", setQuantity)
 	http.HandleFunc("DELETE /api/cart/{id}", removeFromCart)
+	http.HandleFunc("GET /api/favorites", getFavorites)
+	http.HandleFunc("PUT /api/favorites/{id}", addFavorite)
+	http.HandleFunc("DELETE /api/favorites/{id}", removeFavorite)
 	http.HandleFunc("OPTIONS /api/", func(w http.ResponseWriter, r *http.Request) {})
 
 	site := http.FileServer(http.Dir(".."))
@@ -279,4 +282,49 @@ func removeFromCart(w http.ResponseWriter, r *http.Request) {
 	}
 	db.Exec(`DELETE FROM cart_items WHERE user_id = ? AND product_id = ?`, userID, r.PathValue("id"))
 	sendCart(w, userID)
+}
+
+func sendFavorites(w http.ResponseWriter, userID int64) {
+	rows, err := db.Query(`SELECT product_id FROM favorites WHERE user_id = ?`, userID)
+	if err != nil {
+		sendError(w, http.StatusInternalServerError, "Не удалось загрузить избранное.")
+		return
+	}
+	defer rows.Close()
+
+	ids := []string{}
+	for rows.Next() {
+		var id string
+		rows.Scan(&id)
+		ids = append(ids, id)
+	}
+	sendJSON(w, http.StatusOK, ids)
+}
+
+func getFavorites(w http.ResponseWriter, r *http.Request) {
+	if userID, ok := currentUser(w, r); ok {
+		sendFavorites(w, userID)
+	}
+}
+
+func addFavorite(w http.ResponseWriter, r *http.Request) {
+	userID, ok := currentUser(w, r)
+	if !ok {
+		return
+	}
+	_, err := db.Exec(`INSERT OR IGNORE INTO favorites (user_id, product_id) VALUES (?, ?)`, userID, r.PathValue("id"))
+	if err != nil {
+		sendError(w, http.StatusBadRequest, "Такой игры нет в каталоге.")
+		return
+	}
+	sendFavorites(w, userID)
+}
+
+func removeFavorite(w http.ResponseWriter, r *http.Request) {
+	userID, ok := currentUser(w, r)
+	if !ok {
+		return
+	}
+	db.Exec(`DELETE FROM favorites WHERE user_id = ? AND product_id = ?`, userID, r.PathValue("id"))
+	sendFavorites(w, userID)
 }
