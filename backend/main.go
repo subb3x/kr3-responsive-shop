@@ -26,7 +26,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := seedProducts(db, "../js/products.js"); err != nil {
+	if err := seedProducts(db, "../src/data/products.js"); err != nil {
 		log.Fatal(err)
 	}
 
@@ -44,15 +44,6 @@ func main() {
 	http.HandleFunc("DELETE /api/favorites/{id}", removeFavorite)
 	http.HandleFunc("GET /api/search", search)
 	http.HandleFunc("OPTIONS /api/", func(w http.ResponseWriter, r *http.Request) {})
-
-	site := http.FileServer(http.Dir(".."))
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if strings.HasPrefix(r.URL.Path, "/backend") || strings.HasPrefix(r.URL.Path, "/.") {
-			http.NotFound(w, r)
-			return
-		}
-		site.ServeHTTP(w, r)
-	})
 
 	log.Println("Сервер запущен: http://localhost:8080")
 	log.Fatal(http.ListenAndServe("localhost:8080", allowCORS(http.DefaultServeMux)))
@@ -76,8 +67,6 @@ func sendJSON(w http.ResponseWriter, status int, data any) {
 func sendError(w http.ResponseWriter, status int, message string) {
 	sendJSON(w, status, map[string]string{"error": message})
 }
-
-// ---------- Авторизация ----------
 
 func randomToken() string {
 	bytes := make([]byte, 32)
@@ -157,8 +146,6 @@ func logout(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// ---------- Профиль ----------
-
 func getProfile(w http.ResponseWriter, r *http.Request) {
 	userID, ok := currentUser(w, r)
 	if !ok {
@@ -189,8 +176,6 @@ func updateProfile(w http.ResponseWriter, r *http.Request) {
 	db.Exec(`UPDATE users SET name = ?, email = ? WHERE id = ?`, user.Name, user.Email, userID)
 	getProfile(w, r)
 }
-
-// ---------- Корзина ----------
 
 func sendCart(w http.ResponseWriter, userID int64) {
 	rows, err := db.Query(`SELECT p.id, p.name, p.price, c.quantity
