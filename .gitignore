@@ -18,3 +18,7 @@ Thumbs.db
 # База SQLite backend (создаётся автоматически при запуске)
 backend/shop.db
 backend/shop.db-*
+
+# Node.js / Vite
+node_modules/
+dist/

@@ -1,0 +1,13 @@
+main:focus { outline: none; }
+
+.field-error {
+  margin: 0;
+  color: #a02a2f;
+  font-size: .875rem;
+}
+[data-theme="dark"] .field-error { color: #ffb4b4; }
+
+[aria-invalid="true"] { border-color: #a02a2f; }
+[data-theme="dark"] [aria-invalid="true"] { border-color: #ffb4b4; }
+
+.cart-table .field-error { margin-top: .25rem; }

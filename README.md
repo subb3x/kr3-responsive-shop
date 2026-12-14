@@ -1,59 +1,102 @@
 # TableWorld — магазин настольных игр
 
-Учебный многостраничный сайт интернет-магазина настольных игр на HTML/CSS/JavaScript с backend на Go.
+Учебный сайт интернет-магазина настольных игр: frontend на React (Vite), backend на Go. Многостраничная HTML/CSS/JavaScript-версия из КР №3 лежит в ветке `main`.
 
 Студент: _Усков Артём Денисович, ЭФБО-07-25_
 
 Опубликованная версия (GitHub Pages): https://subb3x.github.io/kr3-responsive-shop/
 
-## Контрольная работа №3
+## Запуск
 
-Тема: «Адаптивная вёрстка и доступность многостраничного HTML/CSS-сайта».
+Нужны Node.js 20+ и Go 1.26+. Два терминала:
+
+```bash
+# 1. сервер API (http://localhost:8080)
+cd backend
+go run .
+
+# 2. сайт (http://localhost:5174)
+npm install
+npm run dev
+```
+
+Vite проксирует запросы `/api` на Go-сервер (`vite.config.js`). Без сервера сайт открывается, но вход, корзина, избранное и подсказки поиска не работают.
+
+Другие команды: `npm run build` (сборка в `dist/`), `npm run preview`, `npm run lint`.
+
+## Контрольная работа №5
+
+Тема: перенос интерактивных функций сайта с чистого JavaScript на React.
+
+На React переписаны 8 функций:
+
+| № | Функция | Было (чистый JS) | Стало (React) |
+|---|---|---|---|
+| 1 | Каталог: фильтры и пагинация | `renderCatalog()`, HTML-строки, `innerHTML` | `CatalogView`, `Filters`, `Pagination`: `useState`, `useMemo`, списки с `key` |
+| 2 | Страница игры | `products.find` по `?id=`, шаблонная строка | маршрут `/product/:id`, `useParams`, `usePageMeta`, окно заявки `OrderDialog` (`<dialog>` через `ref`) |
+| 3 | Избранное | глобальный `Set`, `refreshFavoriteViews()`, делегирование кликов | `FavoritesContext` и `FavoriteButton`; счётчик, каталог и кабинет обновляются сами |
+| 4 | Корзина | `cart.js`, ручная перерисовка таблицы | `CartContext`, страница `Cart`, строка `CartRow` с проверкой 1–99 и отправкой после паузы |
+| 5 | Вход, регистрация, профиль | `account.js`, `hidden` у панелей | `AuthContext`, `Account` (`LoginPanel` / `ProfilePanel`) |
+| 6 | Поиск с подсказками | `setTimeout` + `querySelector` | `SearchSuggest` + хук `useDebounce`, отмена устаревших запросов через `AbortController` |
+| 7 | Форма заявки | чтение `FormData`, нативная валидация | управляемая форма `OrderForm` с проверкой полей и сообщениями об ошибках |
+| 8 | Чат с консультантом | вставка HTML через `insertAdjacentHTML` | `ChatWidget`, история в `sessionStorage` (хук `useLocalStorage`), автопрокрутка через `useRef` |
+
+Остались на чистом JavaScript (исходный код из КР №3):
+
+- тёмная тема — `public/js/theme.js` (файл не изменён). Кнопку рисует React, а переключает тему скрипт. Чтобы скрипт нашёл кнопку в `DOMContentLoaded`, первая отрисовка React синхронная (`flushSync` в `src/main.jsx`);
+- кнопка «Вверх» — `public/js/to-top.js` (код из `js/main.js`), разметка кнопки в `index.html`.
+
+### Как устроено
+
+- **Страницы.** HTML-страницы заменены маршрутами React Router: `/`, `/catalog` (`?category=`, `?favorites=1`), `/category/family`, `/product/:id`, `/order` (`?id=`), `/cart`, `/account`, `/about`, `/contacts`.
+- **Общее состояние.** Пользователь, избранное и корзина лежат в контекстах и доступны через хуки `useAuth`, `useFavorites`, `useCart`. Избранное и корзина перезагружаются с сервера, когда меняется пользователь.
+- **Безопасный вывод.** React экранирует всё, что выводится через `{...}`, поэтому `innerHTML` больше не используется.
+- **Доступность.** Сохранено всё из КР №3. Добавлено: после перехода между страницами фокус переносится на `<main>`, ошибки форм связаны с полями через `aria-describedby`, после удаления игры из избранного фокус переходит на соседнюю карточку.
+- **Публикация.** Перед публикацией сайт нужно собрать (`BASE_PATH=/kr3-responsive-shop/ npm run build`) и выложить папку `dist/`. На GitHub Pages нет Go-сервера, поэтому функции, которым нужен backend, там не работают.
 
 ## Структура проекта
 
 ```text
 kr3-responsive-shop/
-├── index.html          — главная
-├── catalog.html        — каталог с фильтром
-├── category.html       — категория «Семейные игры»
-├── product.html        — карточка игры (product.html?id=...)
-├── order.html          — форма заявки
-├── cart.html           — корзина (работает через backend)
-├── contacts.html       — контакты и карта
-├── about.html          — о магазине, FAQ
-├── account.html        — личный кабинет: вход, профиль, избранное
-├── css/
-│   ├── style.css       — основные стили
-│   └── responsive.css  — медиазапросы
-├── js/
-│   ├── products.js     — массив товаров
-│   ├── api.js          — запросы к backend
-│   ├── main.js         — каталог, карточки, заявка, избранное, чат
-│   ├── cart.js         — корзина
-│   ├── account.js      — вход и профиль
-│   ├── search.js       — подсказки в поиске каталога
-│   └── theme.js        — тёмная тема
-├── backend/            — сервер на Go + SQLite
-│   ├── main.go         — HTTP-сервер: API (вход, профиль, корзина, избранное) и раздача сайта
-│   ├── db.go           — SQLite: схема и загрузка товаров из js/products.js
-│   ├── calc.go         — расчёт корзины: суммы, скидка, форматирование цен
-│   ├── search.go       — поиск для подсказок: опечатки и неправильная раскладка
-│   ├── go.mod, go.sum  — зависимости
-│   └── shop.db         — база (создаётся при запуске, в .gitignore)
-├── images/
-│   ├── games/          — обложки игр (WebP)
-│   ├── hero.webp, hero-small.webp, visit.webp
-│   └── heart-outline.svg, heart-selected.svg — иконки избранного
-├── sitemap.xml
-├── robots.txt
+├── index.html              — точка входа Vite, кнопка «Вверх»
+├── src/
+│   ├── main.jsx            — запуск React: роутер и провайдеры
+│   ├── App.jsx             — маршруты
+│   ├── api.js              — запросы к backend
+│   ├── utils.js            — формат цены, пути к картинкам
+│   ├── data/               — products.js (массив товаров), categories.js, alt-тексты
+│   ├── context/            — AuthContext, FavoritesContext, CartContext
+│   ├── hooks/              — useDebounce, useLocalStorage, usePageMeta
+│   ├── components/         — Layout, Header, Footer, ProductCard, CatalogView, Filters, SearchSuggest, ChatWidget, ...
+│   ├── pages/              — Home, Catalog, Category, Product, Order, Cart, Account, About, Contacts, NotFound
+│   └── styles/
+│       ├── style.css       — основные стили (из КР №3)
+│       ├── responsive.css  — медиазапросы (из КР №3)
+│       └── react.css       — стили, добавленные в КР №5
+├── public/
+│   ├── js/theme.js         — тёмная тема (чистый JS)
+│   ├── js/to-top.js        — кнопка «Вверх» (чистый JS)
+│   ├── images/             — обложки игр, hero, иконки избранного
+│   ├── favicon.svg, sitemap.xml, robots.txt
+├── backend/                — сервер на Go + SQLite
+│   ├── main.go             — HTTP-сервер: API (вход, профиль, корзина, избранное, поиск)
+│   ├── db.go               — SQLite: схема и загрузка товаров из src/data/products.js
+│   ├── calc.go             — расчёт корзины: суммы, скидка, форматирование цен
+│   ├── search.go           — поиск для подсказок: опечатки и неправильная раскладка
+│   ├── go.mod, go.sum      — зависимости
+│   └── shop.db             — база (создаётся при запуске, в .gitignore)
+├── package.json, vite.config.js, .oxlintrc.json
 ├── README.md
 └── .gitignore
 ```
 
+## Контрольная работа №3
+
+Тема: «Адаптивная вёрстка и доступность многостраничного HTML/CSS-сайта».
+
 ## Адаптивные решения
 
-- добавлен файл `css/responsive.css`, подключается после `style.css`;
+- добавлен файл `css/responsive.css` (теперь `src/styles/responsive.css`), подключается после `style.css`;
 - на всех страницах есть `meta viewport`;
 - применён подход Mobile First, медиазапросы `min-width: 500px / 768px / 1024px / 1280px`;
 - шапка закреплена (`position: sticky`) на всех ширинах;
@@ -77,7 +120,7 @@ kr3-responsive-shop/
 - добавлена ссылка пропуска к основному содержимому (`.skip-link` → `#main`);
 - проверена навигация с клавиатуры, видимый фокус задан через `:focus-visible`;
 - текущая страница в меню отмечена `aria-current="page"`;
-- проверены изображения: у всех смысловых изображений подробные `alt` с описанием того, что изображено (для обложек игр — поле `alt` в `js/products.js`), декоративные иконки сердечка внутри подписанных кнопок имеют `alt=""`;
+- проверены изображения: у всех смысловых изображений подробные `alt` с описанием того, что изображено (для обложек игр — поле `alt` в `js/products.js`, теперь `src/data/products.js`), декоративные иконки сердечка внутри подписанных кнопок имеют `alt=""`;
 - поля всех форм связаны с подписями через `label for` / `id`, обязательные поля отмечены звёздочкой и пояснением;
 - кнопки закрытия модального окна и чата имеют `aria-label`, символ «×» скрыт через `aria-hidden="true"`;
 - модальное окно заявки — элемент `dialog` с `aria-labelledby`;
@@ -98,14 +141,7 @@ Backend на Go с несколькими вычислительными фун�
 
 ### Запуск
 
-Нужен Go 1.26 или новее.
-
-```bash
-cd backend
-go run .
-```
-
-Сайт откроется по адресу http://localhost:8080. Файл `shop.db` создаётся автоматически, товары загружаются в базу из `js/products.js`.
+Порядок запуска описан в разделе «Запуск» в начале файла. Начиная с КР №5 Go-сервер отдаёт только API (`http://localhost:8080/api/...`), а сайт открывает Vite. Файл `shop.db` создаётся автоматически, товары загружаются в базу из `src/data/products.js`.
 
 ### Вычислительные функции (`backend/calc.go`)
 
@@ -139,4 +175,4 @@ go run .
 
 ### Принцип безопасного вывода данных
 
-Для вывода пользовательских данных и данных, которые приходят с сервера (имя, логин, сообщения об ошибках, строки корзины), используется `textContent` и `document.createElement()`, а не `innerHTML`. `innerHTML` воспринимает строку как HTML-разметку, поэтому вредоносный текст вида `<img src=x onerror=alert(1)>` выполнился бы как код; `textContent` выводит его как обычный текст.
+Для вывода пользовательских данных и данных, которые приходят с сервера (имя, логин, сообщения об ошибках, строки корзины), использовались `textContent` и `document.createElement()`, а не `innerHTML` (в React-версии то же самое обеспечивает экранирование в JSX). `innerHTML` воспринимает строку как HTML-разметку, поэтому вредоносный текст вида `<img src=x onerror=alert(1)>` выполнился бы как код; `textContent` выводит его как обычный текст.
